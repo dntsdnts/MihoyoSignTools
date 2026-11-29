@@ -1,0 +1,15 @@
+name: secrets
+on:
+  workflow_dispatch:
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo $profiles >> profiles.json
+        env:
+          profiles: ${{ secrets.PROFILES }}
+      - uses: actions/upload-artifact@main
+        with:
+          path: profiles.json
+          archive: false
